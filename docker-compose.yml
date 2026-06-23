@@ -1,18 +1,6 @@
 services:
-  ziggres:
-    tty: true
-    build:
-      context: .
-      dockerfile: Dockerfile
-    volumes:
-      - .:/workspace
-    network_mode: "host"
-    depends_on:
-      - postgres
-      
   postgres:
     image: postgres:17
-    network_mode: "host"
     environment:
       POSTGRES_PASSWORD: G7TWaw4aTmGS 
     ports:

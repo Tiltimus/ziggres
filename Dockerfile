@@ -32,9 +32,9 @@ COPY docker/postgres.crt /usr/local/share/ca-certificates/
 RUN update-ca-certificates
 
 # Install Zig (you can modify the version if needed)
-RUN wget https://ziglang.org/download/0.14.0/zig-linux-x86_64-0.14.0.tar.xz -O zig.tar.xz && \
+RUN wget https://ziglang.org/download/0.15.1/zig-x86_64-linux-0.15.1.tar.xz -O zig.tar.xz && \
     tar -xf zig.tar.xz && \
-    mv zig-linux-x86_64-0.14.0 /opt/zig && \
+    mv zig-x86_64-linux-0.15.1 /opt/zig && \
     ln -s /opt/zig/zig /usr/local/bin/zig && \
     rm zig.tar.xz
 
@@ -48,7 +48,7 @@ RUN git clone https://github.com/SimonKagstrom/kcov.git /tmp/kcov && \
 # Install ZLS (Zig Language Server)
 RUN git clone https://github.com/zigtools/zls /tmp/zls && \
     cd /tmp/zls && \
-    git checkout 81407cd && \
+    git checkout tags/0.15.0 && \
     zig build -Doptimize=ReleaseSafe && \
     mv ./zig-out/bin/zls /usr/local/bin/zls && \
     cd / && rm -rf /tmp/zls
